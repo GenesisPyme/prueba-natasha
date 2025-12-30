@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta name="google-site-verification" content="fhiYrITRfyj5Su96k5dhkHbokuL7B2U2NxaTqWAUIeA" />
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <!-- SEO Básico -->
+  <title>Natasha Models | Academia de Modelaje Profesional e Inclusivo en San Juan</title>
+  <meta name="description" content="Natasha Models es una academia de modelaje profesional e inclusivo en San Juan. Cursos de pasarela, foto pose y marca personal con formación integral."/>
+  <meta name="keywords" content="academia de modelaje, curso de modelaje, Natasha Models, modelaje inclusivo, pasarela profesional, foto pose, Génesis Pyme"/>
+  <meta name="author" content="Génesis Pyme"/>
+  <meta name="robots" content="index, follow"/>
+  <link rel="canonical" href="http://natashamodel.agency/"/>
+
+  <!-- Open Graph / Facebook / Instagram / WhatsApp -->
+  <meta property="og:type" content="website"/>
+  <meta property="og:url" content="http://natashamodel.agency/"/>
+  <meta property="og:title" content="Natasha Models | Academia de Modelaje Profesional"/>
+  <meta property="og:description" content="Descubre tu potencial en la academia líder de modelaje profesional e inclusivo. Formación integral con Natasha y Veronica Bassos."/>
+  <meta property="og:image" content="http://natashamodel.agency/img/f26.jpeg"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+
+  <meta name="theme-color" content="#000000"/>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400;600&display=swap"/>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- AOS Animations -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css"/>
+
+  <!-- Swiper CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+
+  <!-- Favicon -->
+  <link rel="icon" href="icon2.png" type="image/x-icon"/>
+
+  <style>
+    :root {
+      --gold: #D4AF37;
+      --dark-gold: #B8860B;
+    }
+
+    /* Fix mobile overflow (merge de tus 2 versiones) */
+    html, body {
+      scroll-behavior: smooth;
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: #ffffff;
+      color: #1a1a1a;
+    }
+
+    section { overflow-x: hidden; }
+
+    h1, h2, h3, .font-serif { font-family: 'Playfair Display', serif; }
+    .bg-gold { background-color: var(--gold); }
+    .text-gold { color: var(--gold); }
+    .border-gold { border-color: var(--gold); }
+
+    /* Navegación */
+    .nav-link { position: relative; transition: color 0.3s; }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: -4px;
+      left: 0;
+      background-color: var(--gold);
+      transition: width 0.3s;
+    }
+    .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+    .nav-link.active { color: var(--gold); }
+
+    /* Estilos específicos para el enlace móvil con línea */
+    .mobile-nav-link {
+      position: relative;
+      display: inline-block;
+      transition: all 0.3s ease;
+    }
+    .mobile-nav-link::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: -4px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: var(--gold);
+      transition: width 0.3s;
+    }
+    .mobile-nav-link.active { color: var(--gold); }
+    .mobile-nav-link.active::after { width: 30px; }
+
+    /* Hero & Buttons */
+    .hero-gradient {
+      background: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.75)), url('img/portada.jpeg');
+      background-size: cover;
+      background-position: center;
+    }
+
+    .gold-button {
+      background: linear-gradient(45deg, var(--dark-gold), var(--gold));
+      transition: transform 0.3s, box-shadow 0.3s;
+      opacity: 1 !important;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .gold-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(212, 175, 55, 0.4);
+    }
+
+    /* Galería & Carrusel */
+    .gallery-cover {
+      height: 350px;
+      border-radius: 2rem;
+      overflow: hidden;
+      position: relative;
+      margin-bottom: 2rem;
+      cursor: pointer;
+    }
+    @media (min-width: 768px) {
+      .gallery-cover { height: 500px; }
+    }
+    .gallery-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 1s ease;
+    }
+    .gallery-cover:hover img { transform: scale(1.05); }
+
+    .swiper-slide {
+      height: 350px;
+      border-radius: 1.5rem;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .swiper-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .swiper-slide:hover img { transform: scale(1.1); }
+    .swiper-pagination-bullet-active { background: var(--gold) !important; }
+
+    /* Animación de la flecha de scroll */
+    @keyframes bounce-slow {
+      0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+      40% { transform: translateY(-10px); }
+      60% { transform: translateY(-5px); }
+    }
+    .scroll-indicator { animation: bounce-slow 2s infinite; }
+
+    /* Menu Móvil Animado */
+    #mobileMenu {
+      max-height: 0;
+      opacity: 0;
+      visibility: hidden;
+      overflow: hidden;
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      transform: translateY(-10px);
+    }
+    #mobileMenu.open {
+      max-height: 100vh;
+      opacity: 1;
+      visibility: visible;
+      padding: 2.5rem 0;
+      transform: translateY(0);
+    }
+
+    /* Animación escalonada para los links del menú móvil */
+    #mobileMenu a {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.4s ease;
+    }
+    #mobileMenu.open a {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    #mobileMenu.open a:nth-child(1) { transition-delay: 0.1s; }
+    #mobileMenu.open a:nth-child(2) { transition-delay: 0.2s; }
+    #mobileMenu.open a:nth-child(3) { transition-delay: 0.3s; }
+    #mobileMenu.open a:nth-child(4) { transition-delay: 0.4s; }
+    #mobileMenu.open a:nth-child(5) { transition-delay: 0.5s; }
+    #mobileMenu.open a:nth-child(6) { transition-delay: 0.6s; }
+
+    nav { transition: all 0.4s ease; }
+
+    /* CTA flotante */
+    .floating-cta {
+      position: fixed;
+      right: 18px;
+      bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+      z-index: 10060;
+      transition: transform .25s ease, opacity .25s ease;
+      will-change: transform, opacity;
+    }
+    .floating-cta.is-hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(14px);
+    }
+
+    /* Lightbox Custom Styles */
+    #lightbox, #courseModal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.85);
+      z-index: 9999;
+      justify-content: center;
+      align-items: center;
+      backdrop-filter: blur(12px);
+    }
+    #lightbox.active, #courseModal.active { display: flex; }
+    .lightbox-img {
+      max-width: 90%;
+      max-height: 85vh;
+      border-radius: 0.5rem;
+      box-shadow: 0 0 50px rgba(0,0,0,0.5);
+      transform: scale(0.9);
+      transition: transform 0.3s ease-out;
+    }
+    #lightbox.active .lightbox-img { transform: scale(1); }
+
+    /* Modal de Cursos - Rediseño Estético */
+    .modal-content {
+      background: white;
+      width: 95%;
+      max-width: 1100px;
+      max-height: 90vh;
+      border-radius: 2.5rem;
+      overflow-y: auto;
+      position: relative;
+      transform: translateY(40px) scale(0.95);
+      opacity: 0;
+      transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 40px 100px -20px rgba(0,0,0,0.4);
+    }
+    #courseModal.active .modal-content {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+
+    /* ====== Toast (reemplaza alert) ====== */
+    .toast-container{
+      position:fixed;
+      right:18px;
+      bottom: calc(90px + env(safe-area-inset-bottom, 0px));
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      z-index:10050;
+      max-width:min(420px, calc(100vw - 36px));
+      pointer-events:none;
+    }
+    .toast{
+      pointer-events:auto;
+      display:grid;
+      grid-template-columns: 18px 1fr 18px;
+      gap:10px;
+      align-items:start;
+      background:rgba(255,255,255,0.92);
+      border:1px solid rgba(0,0,0,0.08);
+      border-left:3px solid rgba(184,134,11,0.80);
+      border-radius:18px;
+      padding:12px 12px;
+      box-shadow:0 20px 40px rgba(0,0,0,0.18);
+      backdrop-filter:blur(10px);
+      transform:translateY(10px);
+      opacity:0;
+      transition:all .25s ease;
+    }
+    .toast.show{ transform:translateY(0); opacity:1; }
+    .toast .t-ico{ color:var(--dark-gold); margin-top:2px; }
+    .toast .t-msg{ font-size:12px; color:rgba(0,0,0,0.75); line-height:1.35; }
+    .toast .t-x{ color:rgba(0,0,0,0.45); cursor:pointer; transition:all .2s ease; margin-top:2px; }
+    .toast .t-x:hover{ color:rgba(0,0,0,0.85); }
+    .toast--success{ border-left-color:rgba(10,170,95,0.80); }
+    .toast--success .t-ico{ color:rgba(10,170,95,0.95); }
+    .toast--error{ border-left-color:rgba(220,45,55,0.80); }
+    .toast--error .t-ico{ color:rgba(220,45,55,0.95); }
+    .toast--warning{ border-left-color:rgba(245,163,35,0.85); }
+    .toast--warning .t-ico{ color:rgba(245,163,35,0.95); }
+
+/* ===============================
+   SCROLL PERSONALIZADO (GLOBAL)
+   Estilo negro + dorado
+================================ */
+
+/* Chrome, Edge, Safari */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a0a;        /* fondo negro */
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    180deg,
+    #b8860b,
+    #d4af37
+  );                          /* dorado */
+  border-radius: 999px;
+  border: 2px solid #0a0a0a;  /* margen negro */
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(
+    180deg,
+    #d4af37,
+    #ffd966
+  );
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #d4af37 #0a0a0a;
+}
+
+
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationalOrganization",
+    "name": "Natasha Models",
+    "url": "http://natashamodel.agency/",
+    "logo": "http://natashamodel.agency/icon2.png",
+    "email": "natashamodelssj@gmail.com",
+    "telephone": "+54 264 523 3264",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "San Juan",
+      "addressCountry": "AR"
+    },
+    "description": "Natasha Models es una academia de modelaje profesional e inclusivo en San Juan. Cursos de pasarela, foto pose y marca personal con formación integral."
+  }
+  </script>
+</head>
+
+<body class="overflow-x-hidden">
+  <!-- Toasts (reemplaza alert) -->
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Navegación -->
+  <nav class="fixed top-0 left-0 w-full z-50 bg-black/95 text-white backdrop-blur-md border-b border-white/10 py-4 transition-all duration-300" id="mainNav">
+    <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+      <div class="flex items-center gap-4">
+        <img alt="Logo de Natasha Models" class="h-8 md:h-10 w-auto brightness-110" decoding="async" loading="eager" onerror="this.src='https://via.placeholder.com/40x40?text=NM'" src="icon2.png"/>
+        <span class="text-base md:text-xl font-serif tracking-widest uppercase">Natasha Models</span>
+      </div>
+      <div class="hidden md:flex gap-8 items-center">
+        <a class="nav-link text-sm uppercase tracking-wider" href="#inicio">Inicio</a>
+        <a class="nav-link text-sm uppercase tracking-wider" href="#academia">La Academia</a>
+        <a class="nav-link text-sm uppercase tracking-wider" href="#cursos">Cursos</a>
+        <a class="nav-link text-sm uppercase tracking-wider" href="#directoras">Directoras</a>
+        <a class="nav-link text-sm uppercase tracking-wider" href="#eventos">Eventos</a>
+        <a href="modelo.php" class="...">MODELOS</a>
+
+        <a class="gold-button px-6 py-2 rounded-full text-black font-bold text-xs uppercase tracking-tighter" href="https://forms.google.com" target="_blank">Inscribirse</a>
+      </div>
+      <button aria-label="Abrir menú" class="md:hidden text-gold p-2 transition-transform active:scale-90" id="menuBtn">
+        <i data-lucide="menu"></i>
+      </button>
+    </div>
+
+    <div class="md:hidden bg-black text-center space-y-8 border-t border-white/5" id="mobileMenu">
+      <a class="mobile-nav-link block text-lg font-serif uppercase tracking-widest" href="#inicio">Inicio</a>
+      <a class="mobile-nav-link block text-lg font-serif uppercase tracking-widest" href="#academia">La Academia</a>
+      <a class="mobile-nav-link block text-lg font-serif uppercase tracking-widest" href="#cursos">Cursos</a>
+      <a class="mobile-nav-link block text-lg font-serif uppercase tracking-widest" href="#directoras">Directoras</a>
+      <a class="mobile-nav-link block text-lg font-serif uppercase tracking-widest" href="#eventos">Eventos</a>
+      <a class="mobile-nav-link block text-lg font-serif uppercase tracking-widest" href="modelo.php">MODELOS</a>
+      <div class="px-10">
+        <a class="inline-block gold-button w-full py-4 rounded-full text-black font-bold uppercase text-xs tracking-widest" href="https://forms.google.com" target="_blank">Inscribirse</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="relative h-screen hero-gradient flex items-center justify-center text-center px-6 section" id="inicio">
+    <div data-aos="fade-up" class="w-full">
+      <div class="flex flex-col items-center justify-center gap-4 md:gap-6 mb-6">
+        <img alt="Logo de Natasha Models" class="h-16 md:h-32 w-auto brightness-125 drop-shadow-[0_0_15px_rgba(212,175,55,0.3)]" decoding="async" loading="eager" onerror="this.style.display='none'" src="icon2.png"/>
+        <h1 class="text-4xl sm:text-5xl md:text-9xl text-white font-serif tracking-tight leading-tight">Natasha Models</h1>
+      </div>
+      <p class="text-gold uppercase tracking-[0.2em] md:tracking-[0.4em] mb-8 font-semibold text-[10px] md:text-sm">Bienvenida a la Excelencia</p>
+      <p class="text-white/80 max-w-2xl mx-auto text-sm md:text-lg mb-10 leading-relaxed font-light px-4">
+        Descubre tu potencial en la academia líder de modelaje profesional e inclusivo.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+        <a class="gold-button w-48 py-4 rounded-full text-black font-bold uppercase tracking-widest text-xs" href="#cursos">Ver Cursos</a>
+        <a class="border border-white/30 hover:bg-white/10 text-white w-48 py-4 rounded-full transition uppercase tracking-widest text-xs backdrop-blur-sm" href="#academia">Conócenos</a>
+      </div>
+    </div>
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 text-gold scroll-indicator hidden md:block">
+      <a class="flex flex-col items-center gap-2 opacity-70 hover:opacity-100 transition-opacity" href="#academia">
+        <i class="w-8 h-8" data-lucide="chevron-down"></i>
+      </a>
+    </div>
+  </section>
+
+  <!-- Estadísticas -->
+  <section class="bg-black py-12 md:py-16">
+    <div class="max-w-7xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-8 text-center text-white">
+      <div data-aos="zoom-in"><h3 class="text-gold text-3xl md:text-4xl font-serif">+1000</h3><p class="text-[9px] md:text-[10px] uppercase tracking-widest opacity-50">Egresados</p></div>
+      <div data-aos="zoom-in" data-aos-delay="100"><h3 class="text-gold text-3xl md:text-4xl font-serif">12</h3><p class="text-[9px] md:text-[10px] uppercase tracking-widest opacity-50">Años de Exp.</p></div>
+      <div data-aos="zoom-in" data-aos-delay="200"><h3 class="text-gold text-3xl md:text-4xl font-serif">25+</h3><p class="text-[9px] md:text-[10px] uppercase tracking-widest opacity-50">Eventos Anuales</p></div>
+      <div data-aos="zoom-in" data-aos-delay="300"><h3 class="text-gold text-3xl md:text-4xl font-serif">100%</h3><p class="text-[9px] md:text-[10px] uppercase tracking-widest opacity-50">Inclusivo</p></div>
+    </div>
+  </section>
+
+  <!-- La Academia -->
+  <section class="py-16 md:py-24 px-6 max-w-7xl mx-auto section" id="academia">
+    <div class="grid md:grid-cols-2 gap-12 md:gap-16 items-center">
+      <div data-aos="fade-right">
+        <span class="text-gold font-bold uppercase tracking-widest text-xs mb-4 block">— Nuestra Esencia</span>
+        <h2 class="text-3xl md:text-5xl font-serif mb-6 leading-tight">Belleza sin etiquetas, Talento sin límites.</h2>
+        <p class="text-gray-600 mb-8 text-base md:text-lg leading-relaxed">
+          Creemos que el modelaje es una forma de expresión que no entiende de tallas ni géneros. Empoderamos a cada individuo con herramientas profesionales.
+        </p>
+        <div class="flex items-center gap-4 bg-gray-50 p-4 md:p-6 rounded-2xl border border-gray-100">
+          <div class="p-3 bg-gold/10 rounded-full text-gold shrink-0"><i data-lucide="shield-check"></i></div>
+          <p class="font-semibold text-gray-800 text-sm md:text-base">Formación 100% Inclusiva y Personalizada</p>
+        </div>
+      </div>
+      <div class="relative" data-aos="fade-left">
+        <img alt="Egresados y comunidad - Natasha Models" class="rounded-[2rem] shadow-2xl w-full h-[350px] md:h-[550px] object-cover solo-view cursor-pointer" decoding="async" loading="lazy" src="img/f42.jpeg"/>
+        <div class="absolute -bottom-6 -left-6 bg-black text-white p-6 md:p-8 rounded-[1.5rem] hidden md:block">
+          <p class="text-gold font-serif text-xl md:text-2xl">Líderes en el Mercado</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cursos -->
+  <section class="py-16 md:py-24 bg-gray-50 section overflow-hidden" id="cursos">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-12 md:mb-16" data-aos="fade-down">
+        <h2 class="text-3xl md:text-4xl font-serif mb-4">Formación Profesional</h2>
+        <div class="h-1 w-20 bg-gold mx-auto"></div>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6 md:gap-8 items-center">
+        <!-- Card 1 -->
+        <div class="group bg-white p-8 md:p-10 rounded-3xl shadow-sm border border-transparent hover:border-gold/30 hover:-translate-y-4 hover:shadow-2xl transition-all duration-500 ease-out" data-aos="fade-right">
+          <div class="bg-gray-50 w-14 h-14 md:w-16 md:h-16 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-gold/10 transition-colors duration-500">
+            <i class="text-gold w-8 h-8 md:w-10 md:h-10 group-hover:scale-110 transition-transform duration-500" data-lucide="layers"></i>
+          </div>
+          <h3 id="card-title-pasarela" class="text-xl md:text-2xl font-serif mb-4">Pasarela Pro</h3>
+          <p id="card-desc-pasarela" class="text-sm text-gray-500 leading-relaxed mb-6">Técnicas avanzadas de desplazamiento, pivot y manejo de escena para desfiles de alta gama.</p>
+          <button class="inline-block text-gold font-bold text-xs tracking-widest hover:translate-x-2 transition-transform duration-300 uppercase" onclick="openCoursePanel('pasarela')">Detalles →</button>
+        </div>
+
+        <!-- Card Destacada (Foto Pose) -->
+        <div class="group bg-black text-white p-8 md:p-10 rounded-3xl shadow-xl md:scale-110 relative z-10 hover:-translate-y-4 hover:shadow-[0_20px_50px_rgba(0,0,0,0.3)] transition-all duration-500 ease-out" data-aos="fade-up" data-aos-delay="100">
+          <div class="bg-white/10 w-14 h-14 md:w-16 md:h-16 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-gold/20 transition-colors duration-500">
+            <i class="text-gold w-8 h-8 md:w-10 md:h-10 group-hover:rotate-12 transition-transform duration-500" data-lucide="camera"></i>
+          </div>
+          <h3 id="card-title-fotopose" class="text-xl md:text-2xl font-serif mb-4">Foto Pose</h3>
+          <p id="card-desc-fotopose" class="text-sm text-white/70 leading-relaxed mb-8">Domina tu imagen ante la cámara, aprende ángulos y gestión de expresiones para editoriales.</p>
+
+          <div class="flex flex-col gap-4">
+            <button class="inline-block text-gold font-bold text-xs tracking-widest hover:translate-x-2 transition-transform duration-300 uppercase text-left w-max" onclick="openCoursePanel('fotopose')">Detalles →</button>
+            <a href="admin/micurso.html" class="gold-button block w-full py-4 rounded-full text-black font-bold uppercase text-xs text-center shadow-lg hover:brightness-110 transition-all">Saber más</a>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="group bg-white p-8 md:p-10 rounded-3xl shadow-sm border border-transparent hover:border-gold/30 hover:-translate-y-4 hover:shadow-2xl transition-all duration-500 ease-out" data-aos="fade-left" data-aos-delay="200">
+          <div class="bg-gray-50 w-14 h-14 md:w-16 md:h-16 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-gold/10 transition-colors duration-500">
+            <i class="text-gold w-8 h-8 md:w-10 md:h-10 group-hover:scale-110 transition-transform duration-500" data-lucide="star"></i>
+          </div>
+          <h3 id="card-title-marca" class="text-xl md:text-2xl font-serif mb-4">Marca Personal</h3>
+          <p id="card-desc-marca" class="text-sm text-gray-500 leading-relaxed mb-6">Protocolo, oratoria y gestión de redes sociales para convertirte en un referente de la industria.</p>
+          <button class="inline-block text-gold font-bold text-xs tracking-widest hover:translate-x-2 transition-transform duration-300 uppercase" onclick="openCoursePanel('marca')">Detalles →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Directoras -->
+  <section class="py-16 md:py-24 px-6 max-w-7xl mx-auto section" id="directoras">
+    <div class="text-center mb-12 md:mb-16">
+      <h2 class="text-3xl md:text-4xl font-serif mb-4">Nuestro Staff</h2>
+      <p class="text-gray-400 uppercase tracking-widest text-[9px] md:text-[10px]">Las mentes maestras del proyecto</p>
+    </div>
+    <div class="grid md:grid-cols-2 gap-8 md:gap-12">
+      <!-- Natasha -->
+      <article class="group relative overflow-hidden rounded-[2rem] md:rounded-[2.5rem] shadow-[0_25px_60px_rgba(0,0,0,0.12)]" data-aos="fade-right">
+        <img alt="Natasha Vila de Basso - Directora General de Natasha Models" class="w-full h-[350px] md:h-[450px] object-cover grayscale group-hover:grayscale-0 transition duration-700 solo-view cursor-pointer" decoding="async" loading="lazy" src="img/natasha.jpeg"/>
+        <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-transparent"></div>
+        <div class="absolute inset-0 p-6 md:p-10 flex flex-col justify-end">
+          <p class="text-gold font-bold text-[9px] md:text-[11px] uppercase tracking-[0.2em] mb-2">Directora General & Administración</p>
+          <h3 class="text-2xl md:text-3xl text-white font-serif mb-3 drop-shadow-md">Natacha Vila de Basso</h3>
+          <div class="bg-black/40 backdrop-blur-sm border border-white/10 rounded-2xl p-4 max-w-md">
+            <p class="text-white/85 text-xs md:text-sm leading-relaxed">Representante de la academia y responsable de la gestión general.</p>
+          </div>
+        </div>
+      </article>
+      <!-- Veronica -->
+      <article class="group relative overflow-hidden rounded-[2rem] md:rounded-[2.5rem] shadow-[0_25px_60px_rgba(0,0,0,0.12)]" data-aos="fade-left">
+        <img alt="Veronica Ayelen Basso - Fundadora y Directora Académica de Natasha Models" class="w-full h-[350px] md:h-[450px] object-cover grayscale group-hover:grayscale-0 transition duration-700 solo-view cursor-pointer" decoding="async" loading="lazy" src="img/f26.jpeg"/>
+        <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-transparent"></div>
+        <div class="absolute inset-0 p-6 md:p-10 flex flex-col justify-end">
+          <p class="text-gold font-bold text-[9px] md:text-[11px] uppercase tracking-[0.2em] mb-2">Fundadora & Directora Académica</p>
+          <h3 class="text-2xl md:text-3xl text-white font-serif mb-3 drop-shadow-md">Veronica Ayelen Basso</h3>
+          <div class="bg-black/40 backdrop-blur-sm border border-white/10 rounded-2xl p-4 max-w-md">
+            <p class="text-white/85 text-xs md:text-sm leading-relaxed">Fundadora de la academia y líder del programa académico. Coordina los cursos y la calidad de la formación profesional.</p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Eventos -->
+  <section class="py-16 md:py-24 bg-black text-white section overflow-hidden" id="eventos">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
+        <div>
+          <span class="text-gold font-bold uppercase tracking-[0.3em] text-[9px] md:text-[10px] block mb-4">Portfolio</span>
+          <h2 class="text-3xl md:text-5xl font-serif">Eventos & Backstage</h2>
+        </div>
+        <p class="text-white/40 text-sm max-w-md">Un recorrido visual por nuestras participaciones en pasarelas y producciones internacionales.</p>
+      </div>
+
+      <div class="gallery-cover" data-aos="zoom-out" onclick="openLightbox(0)">
+        <img alt="Backstage y producción - Natasha Models" class="gallery-item-main" decoding="async" loading="lazy" src="img/f18.jpeg"/>
+        <div class="absolute inset-0 bg-black/40 flex items-center justify-center">
+          <div class="text-center px-4">
+            <h4 class="text-gold font-serif text-2xl md:text-5xl mb-2">Fashion Week NM</h4>
+            <p class="uppercase tracking-widest text-[8px] md:text-[10px] font-bold">Evento Destacado del Año</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="swiper mySwiper" data-aos="fade-up">
+        <div class="swiper-wrapper" id="swiperGallery">
+          <div class="swiper-slide"><img alt="Evento 1" class="gallery-item" decoding="async" loading="lazy" src="img/f29.jpeg"/></div>
+          <div class="swiper-slide"><img alt="Evento 2" class="gallery-item" decoding="async" loading="lazy" src="img/f30.jpeg"/></div>
+          <div class="swiper-slide"><img alt="Evento 3" class="gallery-item" decoding="async" loading="lazy" src="img/f31.jpeg"/></div>
+          <div class="swiper-slide"><img alt="Evento 4" class="gallery-item" decoding="async" loading="lazy" src="img/f32.jpeg"/></div>
+          <div class="swiper-slide"><img alt="Evento 5" class="gallery-item" decoding="async" loading="lazy" src="img/f33.jpeg"/></div>
+          <div class="swiper-slide"><img alt="Evento 6" class="gallery-item" decoding="async" loading="lazy" src="img/f34.jpeg"/></div>
+          <div class="swiper-slide"><img alt="Evento 7" class="gallery-item" decoding="async" loading="lazy" src="img/f18.jpeg"/></div>
+          <div class="swiper-slide"><img alt="Evento 8" class="gallery-item" decoding="async" loading="lazy" src="img/f21.jpeg"/></div>
+          <div class="swiper-slide"><img alt="Evento 9" class="gallery-item" decoding="async" loading="lazy" src="img/f14.jpeg"/></div>
+          <div class="swiper-slide"><img alt="Evento 10" class="gallery-item" decoding="async" loading="lazy" src="img/f22.jpeg"/></div>
+          <div class="swiper-slide"><img alt="Evento 11" class="gallery-item" decoding="async" loading="lazy" src="img/f23.jpeg"/></div>
+          <div class="swiper-slide"><img alt="Evento 12" class="gallery-item" decoding="async" loading="lazy" src="img/f20.jpeg"/></div>
+        </div>
+        <div class="swiper-pagination mt-10"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sede & Redes -->
+  <section class="min-h-fit md:min-h-[100dvh] bg-[#0a0a0a] flex items-center justify-center p-6 text-white font-sans section overflow-hidden" id="contacto">
+  <div class="max-w-6xl w-full grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+    <div class="space-y-10">
+      <div class="space-y-4" data-aos="fade-right">
+        <span class="text-xs uppercase tracking-[0.5em] text-amber-500/80 font-medium">Ubicación Privada</span>
+        <h2 class="text-5xl md:text-6xl font-light tracking-tight">Nuestra <span class="italic font-serif text-amber-200">Sede</span></h2>
+        <div class="h-1 w-20 bg-amber-500"></div>
+      </div>
+
+      <div class="grid gap-4">
+        <!-- Dirección Interactiva -->
+        <a href="https://maps.app.goo.gl/smLQDqe7fafjdUE18" target="_blank" class="group flex items-center gap-6 p-4 rounded-2xl bg-white/5 border border-white/10 hover:border-amber-500 transition-all duration-500" data-aos="fade-right" data-aos-delay="100">
+          <div class="w-12 h-12 rounded-full bg-amber-500/10 flex items-center justify-center text-amber-500 group-hover:scale-110 transition-transform shrink-0">
+            <i data-lucide="map-pin" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <p class="text-xs text-gray-400 uppercase tracking-widest">Dirección</p>
+            <p class="text-sm text-gray-200">173 Laprida, San Juan</p>
+          </div>
+        </a>
+
+        <!-- Teléfono Interactivo -->
+        <a href="tel:+542645233264" class="group flex items-center gap-6 p-4 rounded-2xl bg-white/5 border border-white/10 hover:border-amber-500 transition-all duration-500" data-aos="fade-right" data-aos-delay="200">
+          <div class="w-12 h-12 rounded-full bg-amber-500/10 flex items-center justify-center text-amber-500 group-hover:scale-110 transition-transform shrink-0">
+            <i data-lucide="phone" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <p class="text-xs text-gray-400 uppercase tracking-widest">Teléfono</p>
+            <p class="text-sm text-gray-200">+54 264 523 3264</p>
+          </div>
+        </a>
+      </div>
+
+      <!-- Redes Sociales Animadas -->
+      <div class="pt-8 border-t border-white/5" data-aos="fade-up" data-aos-delay="300">
+        <p class="text-[10px] uppercase tracking-[0.4em] text-amber-500 font-bold mb-8 flex items-center gap-4">
+          Conecta con nosotros <span class="h-px w-12 bg-amber-500/20"></span>
+        </p>
+        <div class="flex flex-wrap gap-6">
+          <a target="_blank" href="https://www.instagram.com/natashamodelsacademy?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" class="group relative" data-aos="zoom-in" data-aos-delay="400">
+            <div class="absolute -inset-3 bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888] rounded-full blur opacity-0 group-hover:opacity-40 transition duration-500"></div>
+            <div class="relative w-14 h-14 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 group-hover:text-white transition-all duration-500 backdrop-blur-sm">
+              <i data-lucide="instagram" class="w-6 h-6"></i>
+            </div>
+          </a>
+          <a target="_blank" href="#" class="group relative" data-aos="zoom-in" data-aos-delay="500">
+            <div class="absolute -inset-3 bg-red-600 rounded-full blur opacity-0 group-hover:opacity-30 transition duration-500"></div>
+            <div class="relative w-14 h-14 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 group-hover:text-red-500 transition-all duration-500 backdrop-blur-sm">
+              <i data-lucide="youtube" class="w-6 h-6"></i>
+            </div>
+          </a>
+          <a href="https://wa.me/542645233264" target="_blank" class="group relative" data-aos="zoom-in" data-aos-delay="600">
+            <div class="absolute -inset-3 bg-[#25D366] rounded-full blur opacity-0 group-hover:opacity-30 transition duration-500"></div>
+            <div class="relative w-14 h-14 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 group-hover:text-[#25D366] transition-all duration-500 backdrop-blur-sm">
+              <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+            </div>
+          </a>
+          <a target="_blank" href="https://www.tiktok.com/@natashaacademyok?refer=creator_embed" class="group relative" data-aos="zoom-in" data-aos-delay="700">
+            <div class="absolute -inset-3 bg-cyan-400 rounded-full blur opacity-0 group-hover:opacity-20 transition duration-500"></div>
+            <div class="relative w-14 h-14 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 group-hover:text-white transition-all duration-500 backdrop-blur-sm">
+              <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M12.525.02c1.31-.032 2.617-.019 3.91-.006.03 1.22.15 2.425.456 3.594.714.051 1.432.074 2.146.147.15.082.3.164.45.246V7.48c-1.16-.046-2.316-.275-3.398-.71-.05 1.02-.027 2.03-.027 3.051v6.06c-.015 1.248-.483 2.505-1.363 3.42-.96 1.026-2.36 1.625-3.766 1.67-1.385.056-2.795-.355-3.793-1.314-1.127-1.033-1.748-2.618-1.57-4.14.156-1.55.955-3.048 2.292-3.87 1.082-.676 2.455-.838 3.65-.483.004-.038.008-.076.012-.115.003-1.046.007-2.092.01-3.138-1.46-.382-3.054-.265-4.44.402-1.396.67-2.51 1.944-3.01 3.407-.534 1.488-.415 3.193.333 4.58.744 1.436 2.126 2.535 3.684 2.87 1.547.35 3.238.06 4.55-.894 1.15-.813 1.926-2.14 2.1-3.535l.004-8.812a8.67 8.67 0 001.272.235c-.007-1.282-.014-2.563-.021-3.844-1.38-.035-2.768-.21-4.068-.7-.004-1.266-.008-2.531-.012-3.797z"/></svg>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mapa -->
+    <div class="relative overflow-hidden rounded-[2.5rem] border border-white/10 aspect-[4/5] lg:aspect-video w-full shadow-2xl" data-aos="fade-left" data-aos-delay="200">
+      <iframe src="https://www.google.com/maps/embed?pb=!4v1766633741317!6m8!1m7!1smzNqT6D4zS8OvujERwGKAw!2m2!1d-31.53527229195894!2d-68.52358241723796!3f173.4691761499551!4f-5.8006907712508!5f2.544987852952425" 
+        class="w-full h-full grayscale-[0.5] contrast-125 brightness-75 hover:grayscale-0 hover:brightness-100 transition-all duration-1000" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+    </div>
+  </div>
+</section>
+
+  <!-- Footer -->
+  <footer id="siteFooter" class="bg-black text-white pt-16 md:pt-20 pb-10 border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10 md:gap-12 mb-16 md:mb-20">
+        <div class="space-y-6 text-center sm:text-left">
+          <img alt="Logo" class="h-8 md:h-10 w-auto brightness-110 mx-auto sm:mx-0" decoding="async" loading="lazy" src="icon2.png"/>
+          <p class="text-white/40 text-[11px] leading-relaxed">Referentes en la formación de modelos profesionales con un enfoque humano e integrador.</p>
+        </div>
+        <div class="text-center sm:text-left">
+          <h5 class="text-gold font-bold uppercase tracking-widest text-[9px] mb-6 underline decoration-gold/20 underline-offset-8">Links</h5>
+          <ul class="space-y-4 text-[10px] md:text-[11px] text-white/50 uppercase tracking-widest">
+            <li><a class="hover:text-gold transition" href="#inicio">Inicio</a></li>
+            <li><a class="hover:text-gold transition" href="#academia">Academia</a></li>
+            <li><a class="hover:text-gold transition" href="#cursos">Cursos</a></li>
+          </ul>
+        </div>
+        <!-- <div class="hidden md:block">
+          <h5 class="text-gold font-bold uppercase tracking-widest text-[9px] mb-6 underline decoration-gold/20 underline-offset-8">Legal</h5>
+          <ul class="space-y-4 text-[11px] text-white/50 uppercase tracking-widest">
+            <li><a class="hover:text-gold transition" href="#">Privacidad</a></li>
+            <li><a class="hover:text-gold transition" href="#">Términos</a></li>
+          </ul>
+        </div> -->
+        <div class="text-center sm:text-left ">
+          <h5 class="text-gold font-bold uppercase tracking-widest text-[9px] mb-6 underline decoration-gold/20 underline-offset-8">Contacto</h5>
+          <a class="block text-center border border-gold/30 py-3 rounded-xl text-[9px] font-bold uppercase tracking-widest hover:bg-gold hover:text-amber-500 transition" href="mailto:natashamodelsj@gmail.com">Email Support</a>
+        </div>
+      </div>
+
+      <div class="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-6 text-[9px] md:text-[10px] text-white/30 uppercase tracking-[0.2em] text-center">
+        <p>© 2025 Natasha Models Academy.</p>
+        <div class="flex items-center gap-2 group">
+          <span>Desarrollado por</span>
+          <a class="flex items-center gap-2 px-4 py-1.5 bg-white/5 rounded-full border border-white/10 hover:border-gold/50 transition-all" href="https://genesispyme.github.io/Genesis/" target="_blank">
+            <span class="font-extrabold text-white">Génesis Pyme</span>
+            <div class="w-1.5 h-1.5 bg-gold rounded-full animate-pulse"></div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Botón Flotante -->
+  <div class="floating-cta" id="floatingCta">
+    <a class="gold-button flex items-center justify-center w-14 h-14 md:w-auto md:h-auto md:px-6 md:py-4 rounded-full text-black font-bold shadow-2xl" href="https://docs.google.com/forms/d/e/1FAIpQLSctpODmb74xK8yx6bbXyFhauG0XWcLUmJlM9dwcecR1QCCtbw/viewform" target="_blank">
+      <i class="w-6 h-6 md:w-5 md:h-5" data-lucide="file-text"></i>
+      <span class="hidden md:inline uppercase text-[10px] tracking-widest ml-2">Inscríbete Hoy</span>
+    </a>
+  </div>
+
+  <!-- Lightbox -->
+  <div aria-modal="true" id="lightbox" role="dialog">
+    <button class="absolute top-6 right-6 text-white hover:text-gold transition-colors z-50" id="closeLightbox">
+      <i class="w-10 h-10" data-lucide="x"></i>
+    </button>
+    <button class="absolute left-2 md:left-8 text-white/50 hover:text-gold transition-colors z-50 p-2 md:p-4" id="prevImg">
+      <i class="w-10 h-10 md:w-12 md:h-12" data-lucide="chevron-left"></i>
+    </button>
+    <img alt="Zoom" class="lightbox-img" id="lightboxImg" src=""/>
+    <button class="absolute right-2 md:right-8 text-white/50 hover:text-gold transition-colors z-50 p-2 md:p-4" id="nextImg">
+      <i class="w-10 h-10 md:w-12 md:h-12" data-lucide="chevron-right"></i>
+    </button>
+    <div class="absolute bottom-6 text-white/60 font-serif tracking-widest text-xs md:text-sm" id="lightboxCounter">1 / 1</div>
+  </div>
+
+  <!-- Modal de Cursos -->
+  <div id="courseModal">
+    <div class="modal-content relative">
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script>
+    try{ if(window.lucide) lucide.createIcons(); }catch(e){}
+    AOS.init({ duration: 1000, once: true, offset: 30 });
+
+    /* =============================
+        UI Notificaciones (estéticas)
+        - Reemplaza alert()
+    ============================= */
+    const toastContainer = document.getElementById('toastContainer');
+    function escapeHtml(str){
+      return String(str ?? '').replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;','\'':'&#039;'}[s]));
+    }
+    function toast(message, { type = 'info', duration = 3200 } = {}) {
+      if (!toastContainer) return;
+      const iconByType = { info: 'info', success: 'check-circle-2', warning: 'triangle-alert', error: 'x-circle' };
+      const el = document.createElement('div');
+      el.className = `toast toast--${type}`;
+      el.innerHTML = `
+        <div class="t-ico"><i data-lucide="${iconByType[type] || 'info'}" class="w-4 h-4"></i></div>
+        <div class="t-msg">${escapeHtml(message)}</div>
+        <div class="t-x" role="button" aria-label="Cerrar"><i data-lucide="x" class="w-4 h-4"></i></div>
+      `;
+      toastContainer.appendChild(el);
+      try { try{ if(window.lucide) lucide.createIcons(); }catch(e){} } catch(_) {}
+      const close = () => { el.classList.remove('show'); setTimeout(() => el.remove(), 220); };
+      el.querySelector('.t-x')?.addEventListener('click', close);
+      requestAnimationFrame(() => el.classList.add('show'));
+      if (duration > 0) setTimeout(close, duration);
+    }
+
+    const swiper = new Swiper(".mySwiper", {
+      slidesPerView: 1.2,
+      spaceBetween: 15,
+      centeredSlides: false,
+      pagination: { el: ".swiper-pagination", clickable: true },
+      breakpoints: {
+        640: { slidesPerView: 2, spaceBetween: 20 },
+        1024: { slidesPerView: 3 },
+        1280: { slidesPerView: 4 }
+      },
+      autoplay: { delay: 4000, disableOnInteraction: false }
+    });
+
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+    const toggleMenu = (close = false) => {
+      if (close) {
+        mobileMenu.classList.remove('open');
+        menuBtn.innerHTML = '<i data-lucide="menu"></i>';
+      } else {
+        mobileMenu.classList.toggle('open');
+        const isOpen = mobileMenu.classList.contains('open');
+        menuBtn.innerHTML = isOpen ? '<i data-lucide="x"></i>' : '<i data-lucide="menu"></i>';
+      }
+      try{ if(window.lucide) lucide.createIcons(); }catch(e){}
+    };
+
+    menuBtn.addEventListener('click', (e) => { e.stopPropagation(); toggleMenu(); });
+
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        toggleMenu(true);
+      });
+    });
+
+    document.addEventListener('click', (e) => {
+      if(!mobileMenu.contains(e.target) && !menuBtn.contains(e.target)) toggleMenu(true);
+    });
+
+    const nav = document.getElementById('mainNav');
+    const sections = document.querySelectorAll('.section');
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    /* =============================
+        Barra fija y Menú Activo
+    ============================= */
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 30) {
+        nav.classList.add('py-2', 'bg-black/100', 'shadow-2xl');
+        nav.classList.remove('py-4', 'bg-black/95');
+      } else {
+        nav.classList.remove('py-2', 'bg-black/100', 'shadow-2xl');
+        nav.classList.add('py-4', 'bg-black/95');
+      }
+
+      let current = "";
+      sections.forEach(s => {
+        const sectionTop = s.offsetTop;
+        if (window.pageYOffset >= sectionTop - 200) {
+          current = s.getAttribute('id');
+        }
+      });
+
+      navLinks.forEach(l => {
+        l.classList.remove('active');
+        if (l.getAttribute('href') === `#${current}`) {
+          l.classList.add('active');
+        }
+      });
+
+      mobileLinks.forEach(ml => {
+        ml.classList.remove('active');
+        if (ml.getAttribute('href') === `#${current}`) {
+          ml.classList.add('active');
+        }
+      });
+    }, { passive: true });
+
+    /* =============================
+        CTA flotante: ocultar al llegar al footer
+    ============================= */
+    (function(){
+      const cta = document.getElementById('floatingCta');
+      const footer = document.getElementById('siteFooter');
+      if(!cta || !footer) return;
+
+      const GAP = 14;
+      const update = () => {
+        const ctaRect = cta.getBoundingClientRect();
+        const footerRect = footer.getBoundingClientRect();
+        const overlap = footerRect.top <= (window.innerHeight - ctaRect.height - GAP);
+        if (overlap) cta.classList.add('is-hidden');
+        else cta.classList.remove('is-hidden');
+      };
+
+      let raf = 0;
+      const onScroll = () => {
+        if(raf) return;
+        raf = requestAnimationFrame(() => { raf = 0; update(); });
+      };
+
+      window.addEventListener('scroll', onScroll, { passive:true });
+      window.addEventListener('resize', onScroll);
+      update();
+    })();
+
+    /* =============================
+        Lightbox completo
+    ============================= */
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const closeBtn = document.getElementById('closeLightbox');
+    const prevBtn = document.getElementById('prevImg');
+    const nextBtn = document.getElementById('nextImg');
+    const counter = document.getElementById('lightboxCounter');
+
+    let galleryImages = [];
+    let currentIndex = 0;
+
+    const updateGalleryArray = () => {
+      const mainImg = document.querySelector('.gallery-item-main');
+      const carouselImgs = Array.from(document.querySelectorAll('#swiperGallery .gallery-item'));
+      galleryImages = [mainImg.src, ...carouselImgs.map(img => img.src)];
+    };
+
+    const showImage = (index) => {
+      if (index < 0) index = galleryImages.length - 1;
+      if (index >= galleryImages.length) index = 0;
+      currentIndex = index;
+      lightboxImg.src = galleryImages[currentIndex];
+      counter.innerText = `${currentIndex + 1} / ${galleryImages.length}`;
+    };
+
+    const openLightbox = (index) => {
+      updateGalleryArray();
+      prevBtn.style.display = 'block';
+      nextBtn.style.display = 'block';
+      showImage(index);
+      lightbox.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    };
+
+    const openSoloLightbox = (src) => {
+      galleryImages = [src];
+      currentIndex = 0;
+      lightboxImg.src = src;
+      counter.innerText = `1 / 1`;
+      prevBtn.style.display = 'none';
+      nextBtn.style.display = 'none';
+      lightbox.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    const closeLightbox = () => {
+      lightbox.classList.remove('active');
+      document.body.style.overflow = '';
+    };
+
+    document.querySelectorAll('#swiperGallery .swiper-slide').forEach((slide, index) => {
+      slide.addEventListener('click', () => openLightbox(index + 1));
+    });
+
+    document.querySelectorAll('.solo-view').forEach((item) => {
+      item.addEventListener('click', () => openSoloLightbox(item.src));
+    });
+
+    closeBtn.addEventListener('click', closeLightbox);
+    nextBtn.addEventListener('click', (e) => { e.stopPropagation(); if(galleryImages.length > 1) showImage(currentIndex + 1); });
+    prevBtn.addEventListener('click', (e) => { e.stopPropagation(); if(galleryImages.length > 1) showImage(currentIndex - 1); });
+    lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+
+    /* ========= CARGAR CURSOS DEL HOME ========= */
+    const API_BASE = (location.hostname === 'localhost' || location.hostname === '127.0.0.1')
+      ? '/NatashaModels/api'
+      : '/api';
+
+    let courseData = {
+      pasarela: {
+        courseKey: "pasarela",
+        cardTitle: "Pasarela Pro",
+        cardDesc: "Técnicas avanzadas de desplazamiento, pivot y manejo de escena para desfiles de alta gama.",
+        subtitle: "Técnicas de Alta Gama",
+        modalTitle: "Pasarela Profesional",
+        videoUrl: "https://www.w3schools.com/html/mov_bbb.mp4",
+        duration: "3 Meses",
+        modality: "Presencial",
+        modules: ["Postura y alineación corporal", "Giros, pivots y técnica de manos", "Manejo de accesorios", "Expresión facial"],
+        benefits: ["Diploma certificado", "Acceso a castings", "Grabación de prácticas"]
+      },
+      fotopose: {
+        courseKey: "fotopose",
+        cardTitle: "Foto Pose",
+        cardDesc: "Domina tu imagen ante la cámara, aprende ángulos y gestión de expresiones para editoriales.",
+        subtitle: "Dominio de Cámara",
+        modalTitle: "Foto Pose & Editorial",
+        videoUrl: "https://www.w3schools.com/html/mov_bbb.mp4",
+        duration: "3 Meses",
+        modality: "Presencial",
+        modules: ["Psicología de la imagen", "Ángulos faciales", "Uso de la luz", "Posado dinámico"],
+        benefits: ["Shooting incluido", "Retoque digital", "Portafolio digital"]
+      },
+      marca: {
+        courseKey: "marca",
+        cardTitle: "Marca Personal",
+        cardDesc: "Protocolo, oratoria y gestión de redes sociales para convertirte en un referente de la industria.",
+        subtitle: "Tu Negocio como Modelo",
+        modalTitle: "Marca Personal & Redes",
+        videoUrl: "https://www.w3schools.com/html/mov_bbb.mp4",
+        duration: "3 Meses",
+        modality: "Presencial",
+        modules: ["Estrategia Instagram/TikTok", "Oratoria", "Protocolo y etiqueta", "Negociación"],
+        benefits: ["Asesoría de imagen", "Plan de contenidos", "Networking"]
+      }
+    };
+
+    function isYoutube(url){
+      return /youtube\.com|youtu\.be/i.test(url || '');
+    }
+    function getYoutubeId(url){
+      if(!url) return '';
+      const m1 = url.match(/[?&]v=([^&]+)/);
+      if(m1) return m1[1];
+      const m2 = url.match(/youtu\.be\/([^?&]+)/);
+      if(m2) return m2[1];
+      return '';
+    }
+
+    async function loadHomeCourses(){
+      try{
+        const r = await fetch(`${API_BASE}/home_courses.php`, { cache: 'no-store' });
+        const j = await r.json();
+        if(!j.ok) throw new Error(j.error || 'API error');
+
+        const map = {};
+        (j.data || []).forEach(c => { map[c.courseKey] = c; });
+        courseData = map;
+
+        ['pasarela','fotopose','marca'].forEach(k=>{
+          const c = courseData[k];
+          if(!c) return;
+          const t = document.getElementById(`card-title-${k}`);
+          const d = document.getElementById(`card-desc-${k}`);
+          if(t) t.textContent = c.cardTitle || t.textContent;
+          if(d) d.textContent = c.cardDesc  || d.textContent;
+        });
+      }catch(e){
+        console.warn('No se pudo cargar home_courses:', e.message);
+      }
+    }
+    loadHomeCourses();
+
+    function openCoursePanel(courseKey) {
+      const data = courseData[courseKey];
+      if(!data){
+        toast('Curso no disponible. Revisá el panel admin.', { type: 'warning' });
+        return;
+      }
+
+      const videoHtml = isYoutube(data.videoUrl)
+        ? (() => {
+            const id = getYoutubeId(data.videoUrl);
+            const embed = id ? `https://www.youtube.com/embed/${id}?autoplay=1&mute=1&rel=0` : '';
+            return `
+              <div class="rounded-3xl overflow-hidden bg-black aspect-video shadow-2xl relative border-4 border-white">
+                <iframe class="w-full h-full" src="${embed}" allow="autoplay; fullscreen" allowfullscreen></iframe>
+              </div>
+            `;
+          })()
+        : `
+          <div class="rounded-3xl overflow-hidden bg-black aspect-video shadow-2xl relative border-4 border-white">
+            <video class="w-full h-full object-cover" controls autoplay muted>
+              <source src="${data.videoUrl}" type="video/mp4">
+            </video>
+          </div>
+        `;
+
+      document.getElementById('modalBody').innerHTML = `
+        <button class="absolute top-6 right-6 w-12 h-12 rounded-full bg-white shadow-xl flex items-center justify-center text-gray-400 hover:text-gold z-50 transition-all active:scale-90" onclick="closeCoursePanel()">
+          <i data-lucide="x" class="w-6 h-6"></i>
+        </button>
+
+        <div class="p-6 md:p-14 text-gray-900">
+          <div class="flex flex-col lg:flex-row gap-10 md:gap-16">
+            <div class="lg:w-[55%] space-y-8">
+              <div class="relative group">
+                ${videoHtml}
+                <div class="absolute -inset-4 bg-gold/5 blur-3xl rounded-full -z-10 opacity-50"></div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-4">
+                <div class="bg-gray-50 p-6 rounded-[2rem] border border-gray-100 flex flex-col items-center text-center">
+                  <div class="p-3 bg-white rounded-2xl shadow-sm text-gold mb-3"><i data-lucide="clock" class="w-5 h-5"></i></div>
+                  <p class="text-[10px] uppercase font-bold text-gray-400 tracking-widest mb-1">Duración</p>
+                  <p class="text-xs font-bold text-gray-800">${data.duration || '3 Meses'}</p>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-[2rem] border border-gray-100 flex flex-col items-center text-center">
+                  <div class="p-3 bg-white rounded-2xl shadow-sm text-gold mb-3"><i data-lucide="map" class="w-5 h-5"></i></div>
+                  <p class="text-[10px] uppercase font-bold text-gray-400 tracking-widest mb-1">Modalidad</p>
+                  <p class="text-xs font-bold text-gray-800">${data.modality || 'Presencial'}</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:w-[45%] flex flex-col">
+              <div class="flex-grow space-y-8">
+                <div>
+                  <span class="inline-block bg-gold/10 text-gold text-[10px] font-bold px-4 py-1.5 rounded-full uppercase tracking-widest mb-4">
+                    ${data.subtitle || 'Formación de Élite'}
+                  </span>
+                  <h2 class="text-4xl md:text-5xl font-serif text-black leading-tight mb-6">
+                    ${data.modalTitle || data.cardTitle}
+                  </h2>
+                  <p class="text-gray-500 text-sm leading-relaxed font-light">
+                    ${data.cardDesc || ''}
+                  </p>
+                </div>
+
+                <div class="space-y-6">
+                  <h5 class="font-bold text-[11px] uppercase tracking-widest flex items-center gap-3 text-gray-400">
+                    <span class="w-8 h-px bg-gold/30"></span> Qué aprenderás
+                  </h5>
+                  <ul class="grid grid-cols-1 gap-4">
+                    ${(data.modules || []).map(m => `
+                      <li class="flex items-center gap-4 group">
+                        <div class="w-6 h-6 rounded-full bg-gold/10 flex items-center justify-center text-gold group-hover:bg-gold group-hover:text-white transition-colors duration-300">
+                          <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                        </div>
+                        <span class="text-xs text-gray-600 font-medium">${m}</span>
+                      </li>
+                    `).join('')}
+                  </ul>
+                </div>
+              </div>
+
+              <div class="pt-10 mt-10 border-t border-gray-100 flex flex-col sm:flex-row gap-4">
+                <a href="https://forms.google.com" target="_blank" class="gold-button flex-[2] py-5 rounded-full text-black font-bold uppercase text-[11px] tracking-widest shadow-xl">
+                  Reservar mi Cupo
+                </a>
+                <button onclick="closeCoursePanel()" class="flex-1 bg-gray-50 hover:bg-gray-100 text-gray-400 py-5 rounded-full font-bold uppercase text-[10px] tracking-widest transition-colors">
+                  Cerrar
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+      try{ if(window.lucide) lucide.createIcons(); }catch(e){}
+      document.getElementById('courseModal').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCoursePanel() {
+      document.getElementById('courseModal').classList.remove('active');
+      document.body.style.overflow = '';
+      setTimeout(() => {
+        document.getElementById('modalBody').innerHTML = '';
+      }, 200);
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeLightbox();
+        closeCoursePanel();
+      }
+    });
+  </script>
+</body>
+</html>

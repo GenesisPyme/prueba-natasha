@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Elite Login | Natasha Models</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Montserrat:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="icon" href="../icon2.png" type="image/x-icon" />
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    :root {
+      --gold: #D4AF37;
+      --gold-soft: #f1d592;
+      --bg: #050505;
+      --panel: rgba(255, 255, 255, 0.03);
+      --panel-2: rgba(255, 255, 255, 0.06);
+      --border: rgba(255, 255, 255, 0.10);
+      --border-2: rgba(255, 255, 255, 0.16);
+      --error: #ef4444;
+      --success: #10b981;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body { height: 100%; }
+
+    /* ===== Scrollbars (global) ===== */
+    /* Firefox */
+    * { scrollbar-width: thin; scrollbar-color: rgba(212, 175, 55, 0.90) rgba(255, 255, 255, 0.08); }
+    /* Chromium/WebKit */
+    *::-webkit-scrollbar { width: 10px; height: 10px; }
+    *::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 999px;
+    }
+    *::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, rgba(184, 134, 11, 0.95), rgba(212, 175, 55, 0.95));
+      border-radius: 999px;
+      border: 2px solid rgba(0, 0, 0, 0.35);
+    }
+    *::-webkit-scrollbar-thumb:hover {
+      background: linear-gradient(180deg, rgba(212, 175, 55, 0.98), rgba(184, 134, 11, 0.98));
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 50% -20%, rgba(212, 175, 55, 0.15), transparent 50%),
+        radial-gradient(circle at 0% 100%, rgba(212, 175, 55, 0.05), transparent 30%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Montserrat', sans-serif;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    /* Container animado */
+    .login-container {
+      width: 100%;
+      max-width: 420px;
+      padding: 40px;
+      position: relative;
+      animation: fadeIn 1s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Estilo para PC: Cuadro sutil con glassmorphism */
+    @media (min-width: 768px) {
+      .login-container {
+        background: rgba(255, 255, 255, 0.02);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        border-radius: 40px;
+        box-shadow: 0 40px 100px rgba(0,0,0,0.6);
+      }
+    }
+
+    /* Estilo para Celulares: Sin cuadro, limpio sobre el fondo */
+    @media (max-width: 767px) {
+      .login-container {
+        padding: 24px;
+        background: transparent;
+        border: none;
+        box-shadow: none;
+      }
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .header img {
+      width: 60px;
+      margin-bottom: 20px;
+      filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.3));
+    }
+
+    .header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      margin: 0;
+      background: linear-gradient(to right, #fff, var(--gold-soft), #fff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: 1px;
+    }
+
+    .header p {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      color: rgba(255, 255, 255, 0.4);
+      margin-top: 8px;
+    }
+
+    /* Formulario */
+    .form-group { margin-bottom: 24px; }
+
+    .form-group label {
+      display: block;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--gold);
+      margin-bottom: 10px;
+      margin-left: 4px;
+    }
+
+    .input-wrapper { position: relative; }
+
+    .input-wrapper input {
+      width: 100%;
+      padding: 16px 20px;
+      background: var(--panel);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      color: #fff;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 14px;
+      outline: none;
+      transition: all 0.3s ease;
+    }
+
+    .input-wrapper input:focus {
+      border-color: var(--gold);
+      background: var(--panel-2);
+      box-shadow: 0 0 20px rgba(212, 175, 55, 0.10);
+    }
+
+    /* ===== SELECT (fix “opciones en blanco”) =====
+       Esto aplica a cualquier <select> que exista en tu panel.
+       Si el <select> está en otra página, copiá esta sección de CSS allí.
+    */
+    select {
+      width: 100%;
+      padding: 16px 44px 16px 20px;
+      background: var(--panel);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      border-radius: 16px;
+      color: #fff;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px;
+      outline: none;
+      transition: all 0.3s ease;
+      appearance: none;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      background-image:
+        linear-gradient(45deg, transparent 50%, rgba(212,175,55,0.95) 50%),
+        linear-gradient(135deg, rgba(212,175,55,0.95) 50%, transparent 50%),
+        linear-gradient(to right, transparent, transparent);
+      background-position:
+        calc(100% - 18px) 50%,
+        calc(100% - 12px) 50%,
+        0 0;
+      background-size:
+        6px 6px,
+        6px 6px,
+        100% 100%;
+      background-repeat: no-repeat;
+    }
+
+    select:focus {
+      border-color: var(--gold);
+      background-color: var(--panel-2);
+      box-shadow: 0 0 20px rgba(212, 175, 55, 0.10);
+    }
+
+    /* La clave del problema: estilos del dropdown interno */
+    select option {
+      background: #0b0b0b;
+      color: #ffffff;
+    }
+    select optgroup {
+      background: #0b0b0b;
+      color: rgba(212, 175, 55, 0.95);
+      font-weight: 700;
+    }
+
+    /* Si el navegador pinta la opción seleccionada muy clara (Windows/Chromium),
+       esto ayuda a mantener contraste */
+    select option:checked,
+    select option:hover {
+      background: #141414;
+      color: #fff;
+    }
+
+    /* Botón Mostrar/Ocultar con Icono */
+    .toggle-pass {
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent;
+      border: none;
+      color: rgba(212, 175, 55, 0.5);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      transition: color 0.3s, transform 0.2s;
+    }
+
+    .toggle-pass:hover {
+      color: var(--gold);
+      transform: translateY(-50%) scale(1.1);
+    }
+
+    .toggle-pass i { width: 20px; height: 20px; }
+
+    /* Botón de Ingreso */
+    .btn-submit {
+      width: 100%;
+      padding: 18px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #B8860B, #D4AF37);
+      color: #000;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      box-shadow: 0 10px 30px rgba(212, 175, 55, 0.2);
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 40px rgba(212, 175, 55, 0.3);
+    }
+
+    .btn-submit:active { transform: scale(0.98); }
+
+    .btn-submit[disabled] {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Toasts */
+    .toast-container {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      z-index: 10000;
+      width: calc(100% - 40px);
+      max-width: 350px;
+    }
+
+    .toast {
+      padding: 16px 20px;
+      border-radius: 16px;
+      background: rgba(15, 15, 15, 0.95);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-left: 4px solid var(--gold);
+      color: #fff;
+      font-size: 13px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+      animation: toastIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .toast.error { border-left-color: var(--error); }
+    .toast.success { border-left-color: var(--success); }
+
+    /* Footer sutil */
+    .footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 10px;
+      color: rgba(255, 255, 255, 0.2);
+      letter-spacing: 1px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="login-container">
+    <div class="header">
+      <img src="../icon2.png" alt="Logo">
+      <h1>Natasha Models</h1>
+      <p>Management System</p>
+    </div>
+
+    <form id="loginForm" onsubmit="event.preventDefault(); login();">
+      <div class="form-group">
+        <label for="user">Identidad</label>
+        <div class="input-wrapper">
+          <input type="text" id="user" name="username" placeholder="Usuario administrador" autocomplete="username" required>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="pass">Clave de Acceso</label>
+        <div class="input-wrapper">
+          <input type="password" id="pass" name="password" placeholder="••••••••" autocomplete="current-password" required>
+          <button class="toggle-pass" type="button" id="togglePass" title="Alternar visibilidad">
+            <i data-lucide="eye"></i>
+          </button>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-submit" id="btnLogin">Entrar al Panel</button>
+    </form>
+
+    <div class="footer">&copy; 2025 Natasha Models Elite Edition</div>
+  </div>
+
+  <div class="toast-container" id="toast-container"></div>
+
+  <script>
+    const btn = document.getElementById('btnLogin');
+    const toggle = document.getElementById('togglePass');
+    const passInput = document.getElementById('pass');
+
+    function toast(msg, type = "info") {
+      const container = document.getElementById("toast-container");
+      const t = document.createElement("div");
+      t.className = "toast " + type;
+      t.textContent = msg;
+      container.appendChild(t);
+      setTimeout(() => {
+        t.style.opacity = '0';
+        t.style.transform = 'translateY(-10px)';
+        t.style.transition = 'all 0.4s';
+        setTimeout(() => t.remove(), 400);
+      }, 3500);
+    }
+
+    toggle.addEventListener('click', () => {
+      const isPass = passInput.type === 'password';
+      passInput.type = isPass ? 'text' : 'password';
+
+      toggle.innerHTML = isPass
+        ? '<i data-lucide="eye-off"></i>'
+        : '<i data-lucide="eye"></i>';
+
+      try{ if(window.lucide) lucide.createIcons(); }catch(e){}
+    });
+
+    async function login() {
+      const username = document.getElementById("user").value.trim();
+      const password = passInput.value;
+
+      if (!username || !password) {
+        toast("Por favor, ingresa tus credenciales", "error");
+        return;
+      }
+
+      btn.disabled = true;
+      const originalText = "Entrar al Panel";
+      btn.textContent = "Verificando...";
+
+      try {
+        const r = await fetch("/NatashaModels/api/auth/login.php", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ username, password })
+        });
+
+        const data = await r.json().catch(() => ({ ok: false, error: "Error de servidor" }));
+
+        if (!r.ok || !data.ok) {
+          toast(data.error || "Credenciales incorrectas", "error");
+          btn.textContent = originalText;
+          btn.disabled = false;
+          return;
+        }
+
+        toast("Acceso concedido. Bienvenida.", "success");
+        setTimeout(() => {
+          window.location.href = "admin.php";
+        }, 800);
+
+      } catch (e) {
+        toast("Error de conexión", "error");
+        btn.textContent = originalText;
+        btn.disabled = false;
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      try { try{ if(window.lucide) lucide.createIcons(); }catch(e){} } catch(e) {}
+    });
+  </script>
+
+</body>
+</html>
